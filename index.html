@@ -1,4 +1,159 @@
-o.type = 'sine';
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Монетка</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 30%, #3a2c6e 0%, #1a1535 55%, #0b0a1a 100%);
+    color: white;
+    font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.9; }
+  }
+  h1 {
+    margin: 0 0 40px;
+    font-size: 28px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+  .scene {
+    width: 180px;
+    height: 180px;
+    perspective: 900px;
+  }
+  .coin {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .coin.jump {
+    animation: jump 2s ease-out;
+  }
+  @keyframes jump {
+    0% { margin-top: 0; }
+    35% { margin-top: -120px; }
+    100% { margin-top: 0; }
+  }
+  .side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    backface-visibility: hidden;
+    box-sizing: border-box;
+    border: 8px solid #b8860b;
+    box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 200, 50, 0.45);
+  }
+  .heads {
+    background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd700 45%, #c8960c 100%);
+    color: #7a5a00;
+  }
+  .tails {
+    background: radial-gradient(circle at 35% 30%, #ffffff, #cfd4da 45%, #8a929b 100%);
+    color: #444b55;
+    border-color: #7d858f;
+    transform: rotateY(180deg);
+  }
+  .shadow {
+    width: 120px;
+    height: 16px;
+    margin-top: 30px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+  button {
+    margin-top: 40px;
+    padding: 16px 48px;
+    font-size: 20px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(135deg, #7b5cff, #2ea6ff);
+    box-shadow: 0 8px 24px rgba(80, 120, 255, 0.45);
+    transition: transform 0.15s;
+  }
+  button:active { transform: scale(0.95); }
+  button:disabled { opacity: 0.6; }
+  #result {
+    margin-top: 28px;
+    font-size: 26px;
+    font-weight: 700;
+    height: 34px;
+    text-shadow: 0 0 16px rgba(255, 215, 0, 0.6);
+  }
+</style>
+</head>
+<body>
+  <h1>МОНЕТКА</h1>
+  <div class="scene">
+    <div class="coin" id="coin">
+      <div class="side heads">ОРЁЛ</div>
+      <div class="side tails">РЕШКА</div>
+    </div>
+  </div>
+  <div class="shadow"></div>
+  <button id="btn">Подбросить</button>
+  <div id="result"></div>
+
+<script>
+  if (window.Telegram && Telegram.WebApp) {
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+    Telegram.WebApp.setHeaderColor('#1a1535');
+    Telegram.WebApp.setBackgroundColor('#1a1535');
+  }
+
+  // Звёзды на фоне
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    document.body.appendChild(s);
+  }
+
+  // Звук, сделанный прямо в коде
+  let audioCtx = null;
+  function ring(freq, start, length, volume) {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
     o.frequency.value = freq;
     g.gain.setValueAtTime(volume, audioCtx.currentTime + start);
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + start + length);
@@ -52,4 +207,4 @@ o.type = 'sine';
   };
 </script>
 </body>
-    </html>
+</html>
